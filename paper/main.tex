@@ -1,0 +1,66 @@
+% QRD 2027 conference paper (paper 2). No official template exists: PDF, numbered sections, discuss every table and
+% figure, compare with benchmarks, explain impact. Single-column article layout, ported later to ASMBI if needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{flafter}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Reff}{R_{\mathrm{eff}}}
+\newcommand{\bd}{\partial}
+
+\title{Which Order Books Can Move a Mark Price?\\[3pt]
+\large A Min-Cut Theory of Fault Tolerance and Manipulation Cost}
+\author{Steve Sojan\\[2pt] \small Independent Researcher \quad \href{mailto:stevesojan9@gmail.com}{\texttt{stevesojan9@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_setting}
+\input{sections/04_theory}
+\input{sections/05_data}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{appendix/A_proofs}
+\input{appendix/B_details}
+
+\end{document}

@@ -1,0 +1,66 @@
+\section{Data and test design}\label{sec:data}
+
+\Cref{tab:data} lists the four data sources.
+All of them are public and free.
+\Cref{app:details} gives the code repository; its scripts download the data and reproduce every result.
+
+\begin{table}[!htbp]
+\centering
+\caption{Data sources. All data are public. Quote data come from the free first-day-of-month files of Tardis.dev.}
+\label{tab:data}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+Source & Period & Content & Use \\
+\midrule
+Tardis.dev quotes, Binance spot \citep{tardis} & 1st day of each month, Dec 2025--Dec 2026 (13 days) &
+Best bid, best ask, and their sizes for 30 books on 9 assets & Theory checks, benchmarks, precision, stress \\
+Binance public archive \citep{binancevision} & 9--10 Oct 2025 & Aggregated trades for 31 books on 11 assets &
+Case study of 10 Oct 2025 \\
+Tardis.dev order-book snapshots \citep{tardis} & 1 Oct 2025 & Top 25 levels of 9 books & Displayed depth before the case study \\
+Binance public API & 6 Dec 2026 & Full spot listing with 24-hour volume: 548 assets, 1,359 books & Census and running times \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The test network.}
+The main network has nine assets: USDT, USDC, FDUSD, EUR, BTC, ETH, SOL, BNB, and XRP.
+It has 30 books.
+Five crypto pairs trade against USDT, and eight are crypto cross pairs.
+Ten crypto pairs trade against USDC and FDUSD, and two against EUR.
+Five books are stablecoin or fiat pairs.
+Its 51 triangles fill every loop, so all arbitrage is triangular.
+\Cref{fig:complex} draws the network.
+Line width grows with the logarithm of each book's depth.
+The red books form the cheapest cut that separates EUR from USDT.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{fig1_complex.pdf}
+\caption{The test network of nine assets and 30 Binance spot books on 1 June 2026. Line width grows with log depth.
+Red books form the cheapest cut between EUR and USDT.}
+\label{fig:complex}
+\end{figure}
+The case study adds three collateral assets: USDE, WBETH, and BNSOL.
+Its network has eleven assets and 31 books.
+
+\paragraph{Prices and depth.}
+Quotes are sampled on a one-second grid, using the last update in each second.
+The depth density $\kappa_e$ of \eqref{eq:depth} starts from the daily median dollar size at the best quotes.
+It divides this size by the relative spread.
+The stressed depth uses the median over the day's most volatile 30 minutes instead.
+Volatility is the realised variance of the BTC/USDT mid-price.
+For the case study, two capacity measures replace displayed depth.
+The first is the dollar volume of the previous day.
+The second is the displayed bid depth in the top 25 levels nine days before the event.
+
+\paragraph{Protocols.}
+Precision weights come from the previous month's day, so the precision-weighted mark is evaluated out of sample.
+Depth weights come from the same day's quotes.
+Precision uses the root mean squared error against the asset's USDT mid-price 60 seconds later.
+Exact attack analysis uses arbitrage-free prices built from each day's median quotes.
+This choice sets the residual mass $R$ to zero and isolates the estimator.
+The single-book law uses real, noisy prices at random seconds instead.
+L1 marks come from an exact linear-programming solver.
+Huber marks come from iteratively reweighted least squares.
+\Cref{app:details} gives the remaining settings.

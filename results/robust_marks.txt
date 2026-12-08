@@ -1,0 +1,32 @@
+PRICE OF ROBUSTNESS: mark accuracy in normal times, 12 walk-forward days, 30-pair complex
+MSE (bp^2) of the mark vs the asset's USDT-book mid h seconds later (lower = better); mean over days
+
+h = 10s      own book        L2     Huber        L1   | Huber/L2  L1/L2   own/L2
+  BNB        6.7606    6.7230    6.7277    6.7531   |   1.001  1.004   1.006
+  BTC        5.5373    5.4722    5.4726    5.4989   |   1.000  1.005   1.012
+  ETH       10.6766   10.6333   10.6310   10.6517   |   1.000  1.002   1.004
+  EUR        0.1658    0.2067    0.2174    0.2215   |   1.051  1.072   0.802
+  FDUSD      0.0104    0.0677    0.0669    0.0824   |   0.988  1.217   0.154
+  SOL       12.6178   12.6936   12.7000   12.7517   |   1.001  1.005   0.994
+  USDC       0.0018    0.0120    0.0112    0.0163   |   0.937  1.363   0.151
+  XRP        9.7010    9.6375    9.6422    9.6826   |   1.000  1.005   1.007
+
+h = 60s      own book        L2     Huber        L1   | Huber/L2  L1/L2   own/L2
+  BNB       45.7295   45.6558   45.6575   45.6750   |   1.000  1.000   1.002
+  BTC       36.7282   36.5133   36.5108   36.5423   |   1.000  1.001   1.006
+  ETH       67.9663   67.8483   67.8442   67.8661   |   1.000  1.000   1.002
+  EUR        0.8503    0.8549    0.8647    0.8717   |   1.011  1.020   0.995
+  FDUSD      0.0634    0.1137    0.1129    0.1281   |   0.993  1.127   0.558
+  SOL       79.6814   79.7335   79.7365   79.7890   |   1.000  1.001   0.999
+  USDC       0.0098    0.0192    0.0185    0.0236   |   0.962  1.227   0.509
+  XRP       61.0766   60.9219   60.9280   60.9665   |   1.000  1.001   1.003
+
+share of seconds where the network mark is more than one half-spread away from the own USDT book
+  BNB    L2 0.902  Huber 0.899  L1 0.751
+  BTC    L2 0.999  Huber 0.999  L1 0.807
+  ETH    L2 0.955  Huber 0.952  L1 0.740
+  EUR    L2 0.044  Huber 0.046  L1 0.081
+  FDUSD  L2 0.043  Huber 0.046  L1 0.089
+  SOL    L2 0.303  Huber 0.274  L1 0.290
+  USDC   L2 0.188  Huber 0.156  L1 0.056
+  XRP    L2 0.400  Huber 0.376  L1 0.355

@@ -1,0 +1,9 @@
+-90% glitch in each asset's second-largest book (depth weights), median over 12 days
+  BNB    book share  8.4% | depth-weighted linear mark moves -17.66% | L1 mark moves +0.000%
+  BTC    book share 16.8% | depth-weighted linear mark moves -18.16% | L1 mark moves +0.000%
+  ETH    book share 21.1% | depth-weighted linear mark moves -38.35% | L1 mark moves +0.000%
+  EUR    book share  5.3% | depth-weighted linear mark moves -11.47% | L1 mark moves -0.000%
+  FDUSD  book share 13.9% | depth-weighted linear mark moves -27.69% | L1 mark moves -0.000%
+  SOL    book share 12.9% | depth-weighted linear mark moves -25.73% | L1 mark moves +0.000%
+  USDC   book share 30.3% | depth-weighted linear mark moves -44.44% | L1 mark moves +0.000%
+  XRP    book share 14.2% | depth-weighted linear mark moves -27.94% | L1 mark moves +0.000%

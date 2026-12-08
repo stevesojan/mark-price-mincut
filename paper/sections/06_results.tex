@@ -1,0 +1,306 @@
+\section{Results}\label{sec:results}
+
+\subsection{Numerical checks of the theory}\label{sec:exact}
+
+\Cref{tab:validation} summarises numerical checks of the proved results.
+Each line compares a prediction with an exact computation on Binance data.
+Two checks deliberately go beyond the assumptions.
+The single-book and random-attack tests use real, noisy prices that are not exactly arbitrage-free.
+The random attacks on Huber marks use a small threshold of about 1.3 basis points.
+No check finds a violation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Numerical checks of the theory on Binance data. ``Agreement'' counts cases where the computed outcome matches
+the prediction. All L1 marks come from an exact linear-programming solver.}
+\label{tab:validation}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{7.0cm}r}
+\toprule
+Prediction & Test & Agreement \\
+\midrule
+Single-book law (\cref{prop:singlebook}) & Each of 30 books shifted by $-90\%$ at 5 random seconds per day, 12 days,
+real prices, touch-depth weights; outcome for each of 8 assets & 14,400 / 14,400 \\
+Certificate (\cref{thm:mincut,cor:huber}) & Random attacks at 95\% of the bound, $\Delta=10\%$; L1 marks and Huber
+marks with $\theta\approx1.3$ basis points & 0 moves in 6,960 \\
+Tightness (\cref{prop:singlebook}) & Attacks on just under and just over half of the cheapest cut & 192 / 192 \\
+Huber certificate (\cref{cor:huber}) & Bound never above the cheapest Huber attack found; positive in 34 of the
+384 cases & 384 / 384 \\
+Huber cost (\cref{thm:huberstar}(a) on the network) & Cheapest Huber attack found over the linear mark,
+$\theta\ge\Delta=1\%$, 6 days, 8 assets & minimum 1.000 \\
+Huber fault response (\cref{prop:hubernet}) & Books under half of every cut through them, four thresholds, 6 days;
+worst ratio 1.0002, within solver tolerance & 4,224 / 4,224 \\
+Duration threshold (\cref{thm:spacetime}) & ETH, SOL, USDC; two days; $\tau\in\{10,30\}$ seconds of cut weight;
+full and partial attacks & 118 / 118 \\
+Redemption threshold (\cref{sec:case}) & Marks of USDE, WBETH, BNSOL on 10 Oct 2025 as the redemption weight varies &
+3 / 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The single-book law is the sharpest test.
+It predicts, for each shifted book, exactly which assets' marks move.
+Real prices carry small arbitrage residuals, yet all 14,400 outcomes match.
+A concrete case illustrates the law on the network of 9 October 2025.
+The ETH/USDT book carries 47.7\% of the weight of ETH's cheapest cut.
+A 90\% crash of that book leaves the L1 mark of ETH unchanged to six decimal places.
+The BNSOL/USDT book carries 50.7\% of BNSOL's cheapest cut.
+The same crash moves the L1 mark of BNSOL by the full 90\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{fig2_glitch.pdf}
+\caption{Response of three marks to a $-90\%$ glitch in one book, against the book's share of its asset's book weight.
+Six days, eight assets, depth weights. The dotted line marks a share of one half.}
+\label{fig:glitch}
+\end{figure}
+
+\Cref{fig:glitch} shows the same law across all books.
+Here a \emph{minority book} holds less than half of its asset's book weight.
+The L1 mark ignores every glitch in a minority book.
+It follows every glitch above that line.
+The Huber mark behaves the same way, up to a residual move of at most 1.03 times its threshold of 1\%.
+The linear mark moves with every glitch in proportion to the book's share.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{fig3_spacetime.pdf}
+\caption{Duration threshold for the space-time mark of ETH. The attack shifts ETH's books by 10\% during the last
+$d$ seconds. Dotted lines show the threshold $d^\star$ predicted by \eqref{eq:duration}.}
+\label{fig:spacetime}
+\end{figure}
+
+\Cref{fig:spacetime} illustrates the duration threshold.
+An attack on ETH's whole cut moves the mark only when it lasts longer than ten seconds.
+An attack on about 80\% of the cut needs more than 16.4 seconds.
+Both thresholds match \eqref{eq:duration} to the second.
+Beyond them, the final mark moves by exactly the attack size.
+
+\subsection{Benchmark comparison}\label{sec:bench}
+
+\Cref{tab:cost} reports the capital needed to move each mark by 1\%.
+The costs use depth weights for all network marks except the precision-weighted one.
+
+\begin{table}[!htbp]
+\centering
+\caption{Capital (million USD of order flow) needed to move each asset's mark by 1\%. Median over six days. Network
+marks use depth weights, except the precision-weighted mark. Mean and median use one-hop implied values. L1 costs are
+the cheapest weight-majority attack over the 15 cheapest cuts. Huber costs are the cheapest attack found over three
+attack families, so they are upper bounds.}
+\label{tab:cost}
+\small
+\resizebox{\linewidth}{!}{\input{tables/attack_cost}}
+\end{table}
+
+Three facts stand out.
+First, precision-weighted network marks are the cheapest to manipulate.
+They are cheaper than the single book in 45 of 48 asset-days, by a median factor of 35.
+Precision weights favour quiet books, and quiet books are often thin.
+An attacker can move such a book cheaply and drag the whole estimate with it.
+Second, the depth-weighted linear, one-hop mean, and Huber marks are the most expensive to move.
+The linear network mark costs a median 1.24 times as much as the L1 mark, with a range from 1.00 to 1.72.
+The one-hop weighted mean costs at most 10\% more than the linear network mark, for USDC.
+It is far cheaper for BTC, whose one-hop values pass through thin legs.
+Third, the cheapest Huber attack found never costs less than the linear mark.
+For BTC, ETH, SOL, BNB, and XRP, the L1 mark costs as much as the single book.
+The reason is that one book dominates each of these assets (\cref{sec:census}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Fault response: move of an asset's mark after a $-90\%$ glitch in one of its minority books.
+Six days, eight assets, 264 cases, depth weights.}
+\label{tab:fault}
+\small
+\input{tables/fault_response}
+\end{table}
+
+\Cref{tab:fault} turns to costless faults.
+A single glitch moves the linear mark by a median of 2\%.
+The worst case is a rise of 155\% in the USDC mark after a glitch in BTC/USDC.
+The L1 mark never moves.
+The Huber mark moves by at most 1.03 times its threshold.
+A glitch in an asset's second-largest book makes the contrast concrete.
+It moves the depth-weighted linear mark of ETH by 38\% and that of USDC by 44\%.
+It moves the L1 mark of each asset by exactly zero.
+
+\begin{table}[!htbp]
+\centering
+\caption{Precision in normal times: root of the mean squared error (basis points) of each mark against the asset's
+USDT mid-price 60 seconds later, pooled over twelve walk-forward days. The Huber mark with $\theta=1\%$ equals the
+depth-weighted linear column.}
+\label{tab:precision}
+\small
+\input{tables/precision}
+\end{table}
+
+\Cref{tab:precision} shows that robustness costs almost nothing in normal times.
+For the five crypto assets, all marks agree within 0.02 basis points.
+For USDC, FDUSD, and EUR, network marks differ from the own book by less than one basis point.
+These books trade at a one-tick spread, so their own mid-price barely moves.
+The target therefore favours the single book, and the gaps stay tiny in absolute terms.
+Liquidation buffers are several percent wide, far above these gaps.
+The recommended Huber mark with $\theta=1\%$ coincides with the depth-weighted linear column.
+In normal times the largest residual of that mark is 0.28\%, well below the threshold.
+With precision weights, the Huber mark's mean squared error stays within 4\% of least squares at 60 seconds.
+
+\subsection{The Huber dial}\label{sec:dial}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig5_huber_dial.pdf}
+\caption{The Huber threshold as a dial. (a) Capital to move the mark, relative to the depth-weighted linear mark.
+Dashed lines show the L1 mark. (b) Mark move after a $-90\%$ glitch in a minority book.}
+\label{fig:dial}
+\end{figure}
+
+\Cref{fig:dial} shows how the threshold $\theta$ trades the two goals.
+Panel (a) plots the cost of moving the Huber mark, relative to the linear mark.
+When $\theta$ is at least the target move, the cost equals the linear cost.
+When $\theta$ is much smaller, the cost falls towards that of the L1 mark.
+Panel (b) plots the worst move caused by a glitch.
+It grows in step with $\theta$.
+Even at $\theta=4\%$, it stays about forty times below the linear mark's worst case.
+A venue can therefore set $\theta$ to the size of its liquidation buffer.
+Moves smaller than the buffer then cost as much as the best linear mark allows.
+A glitch in any minority book moves the mark by little more than the buffer.
+
+\subsection{Stress}\label{sec:stress}
+
+\Cref{tab:stress} measures how much depth disappears under stress.
+
+\begin{table}[!htbp]
+\centering
+\caption{Depth under stress. Top: share of displayed depth lost in each day's most volatile 30 minutes, median and
+10th--90th percentiles over twelve days. Bottom: share of effective depth lost in the crash of 10 October 2025,
+21:00--22:30 UTC, relative to 9 October. Pegged books are omitted from the bottom panel.}
+\label{tab:stress}
+\small
+\begin{tabular}{lrr}
+\toprule
+Book group or book & Depth lost & Range \\
+\midrule
+\multicolumn{3}{l}{\emph{Most volatile 30 minutes of normal days}} \\
+Crypto against USDT & 12\% & $-5\%$ to 35\% \\
+Crypto cross pairs & 18\% & $-12\%$ to 44\% \\
+Crypto against USDC and FDUSD & 19\% & $-13\%$ to 49\% \\
+Stablecoin and fiat pairs & 7\% & $-45\%$ to 44\% \\
+\midrule
+\multicolumn{3}{l}{\emph{Crash of 10 October 2025}} \\
+BTC/USDT, ETH/USDT & 63\%, 66\% & \\
+SOL/USDT, BNB/USDT & 77\%, 85\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On normal days, the most volatile half hour removes little depth.
+The calm certificate overstates the stressed cost by a median of 1.21.
+The 10th and 90th percentiles are 0.95 and 2.00.
+The ranking of assets barely changes, with a Spearman correlation of 0.98.
+The crash of 10 October is different.
+Liquid crypto books lost between 63\% and 85\% of their effective depth.
+Dollar certificates therefore need a crash haircut of roughly three to seven times.
+Effective depth comes from a price-impact regression, which fails for pegged books.
+The bottom panel therefore omits them.
+The structural statement does not change under stress.
+A set of books still has to carry at least half of a cut's weight to move the mark.
+
+\subsection{A census of Binance spot}\label{sec:census}
+
+\Cref{tab:census} applies the certificate to the full Binance spot listing.
+Weights are 24-hour dollar volumes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Census of the Binance spot listing on 6 December 2026: 547 assets besides USDT and 1,359 books connected to
+USDT. Running times are wall-clock times for the whole listing.}
+\label{tab:census}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Assets with a single book & 37\% \\
+Assets with one book above half of their book volume & 62\% \\
+Assets with no dominant book & 1\% (3\% of volume) \\
+No dominant book: half the cut over the USDT book (median) & 1.70 \\
+\midrule
+L1 mark of all assets (exact linear program) & 39 ms \\
+Huber mark of all assets (30 reweighting steps) & 29 ms \\
+Certificates of all 547 assets (max-flow) & 0.06 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within one exchange, trading concentrates in one book per asset.
+For 99\% of assets, a single book holds more than half of the asset's volume or is the only book.
+For these assets, an L1 mark built from that exchange costs no more to move than the dominant book.
+Linear and Huber marks raise the cost by less than a factor of two, as SOL shows in \cref{tab:cost}.
+Yet they follow a large fault in the dominant book.
+Only price sources from outside the exchange can lift both limits.
+The computation is cheap.
+A venue can recompute every certificate many times per second.
+
+\subsection{Case study: 10 October 2025}\label{sec:case}
+
+On the evening of 10 October 2025, USDE, WBETH, and BNSOL collapsed on Binance.
+Their USDT books stayed more than 10\% below fair value for about 17, 37, and 36 minutes, respectively.
+Every book of these assets fell, including the cross books WBETH/ETH, BNSOL/SOL, and USDE/USDC.
+Selling hit all of them at once.
+Between 21:00 and 22:30 UTC, WBETH/USDT traded \$407 million and WBETH/ETH \$115.5 million.
+The whole cut of each asset moved together.
+
+\begin{table}[!htbp]
+\centering
+\caption{Certificates before 10 October 2025: capacity of the cheapest cut that separates each pegged asset from its
+underlying asset. Volume is the dollar volume of 9 October. Depth is the displayed bid depth in the top 25 levels on
+1 October; for USDC and FDUSD the available books give a lower bound.}
+\label{tab:case}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Asset & Underlying & Volume cut (USD) & Visible depth (USD) & Outcome on 10 Oct \\
+\midrule
+USDE & USDT & 134 M & 14.6 M & depegged \\
+WBETH & ETH & 15 M & 18.1 M & depegged \\
+BNSOL & SOL & 4 M & 1.2 M & depegged \\
+USDC & USDT & 4,652 M & $\ge$ 114.7 M & held \\
+FDUSD & USDT & 7,036 M & $\ge$ 34.8 M & held \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:case} reports the certificates computed before the event.
+By volume, the three assets that failed had cuts between \$4 million and \$134 million.
+The two stablecoins that held had cuts of \$4.7 billion and \$7.0 billion.
+Displayed depth gives the same separation, with a narrower gap.
+With five pegged assets, this is an illustration rather than a statistical test.
+Selling was heavy: USDE/USDT, WBETH/USDT, and BNSOL/USDT traded \$558 million, \$407 million, and \$188 million
+in ninety minutes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig4_oct10.pdf}
+\caption{Marks of three collateral assets on 10 October 2025, relative to their fundamental value. The fundamental
+value of WBETH and BNSOL uses the previous day's conversion rate against ETH and SOL. USDE uses a value of one dollar.
+The redemption edge carries $\lambda$ times the weight of the asset's books.}
+\label{fig:case}
+\end{figure}
+
+\Cref{fig:case} compares four marks during the event.
+The own USDT book fell by nearly 90\%.
+The L1 mark built from Binance books alone fell almost as far.
+This outcome is what \cref{thm:mincut} predicts once every book in the cut moves.
+The figure then adds a redemption edge for each asset.
+Its price is the fundamental value, and its weight is a multiple $\lambda$ of the asset's book weight.
+By \cref{lem:majority,prop:singlebook}, the mark should hold if and only if $\lambda$ exceeds one.
+With $\lambda=0.95$, all three marks still crash: WBETH to $-81\%$, BNSOL to $-72\%$, and USDE to $-34\%$.
+With $\lambda=1.05$, the worst deviations are $-0.9\%$ for WBETH, $-0.2\%$ for BNSOL, and $0.0\%$ for USDE.
+Between $\lambda=0.95$ and $\lambda=1.05$, the outcome flips exactly as predicted.
+Pricing such assets at their redemption rate is a natural remedy.
+The certificate quantifies how much weight that outside edge needs.
+
+A mark should still follow genuine market moves.
+During the same window, the prices of BTC, ETH, SOL, and BNB swung by 12\% to 39\% in their USDT books.
+The Huber network mark tracked each own book with a median gap of 0.5 to 0.8 basis points.
+The 99th percentile of the gap stayed between 3 and 31 basis points.
+Robustness to minority books therefore does not hide moves that the whole market makes.

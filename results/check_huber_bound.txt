@@ -1,0 +1,3 @@
+Network Huber fault bound |move_i| <= theta*|infl_ie|/(1-h_e):
+  books under half of every cut through them: holds in 4224/4224, max move/bound 1.0002
+  books that are a majority of some cut: holds in 1277/1536 (there the mark follows the glitch, as for L1)

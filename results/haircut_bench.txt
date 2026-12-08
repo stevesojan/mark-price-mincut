@@ -1,0 +1,45 @@
+HAIRCUT CHECK + BENCHMARKS (12 walk-forward days, 30 books; depth density = touch USD / spread)
+
+1) Measured haircuts (depth lost in the day's most volatile 30 min): median [10th, 90th pct] by book group
+   crypto cross            18%  [  -12%,    44%]
+   crypto/USDT             12%  [   -5%,    35%]
+   crypto/other stable     19%  [  -13%,    49%]
+   stable/fiat              7%  [  -45%,    44%]
+   corr(log calm depth, haircut) averaged over days: +0.04  (negative = thin books lose more)
+
+2) Cost (USD, median over 12 days) to move each asset's mark by 1%: calm | stressed attack (weights from calm)
+   asset              single book |        VW mean (1-hop) | weighted median (1-hop |    L2 network (Kalman) |     L1 / Huber network
+   BNB          7.07M/    5.39M |      8.38M/    3.18M |      7.07M/    5.39M |      0.32M/    0.21M |      7.07M/    5.39M
+   BTC      13549.30M/11773.09M |    909.42M/  524.17M |  13549.30M/11773.09M |      3.45M/    2.47M |  13549.30M/11261.79M
+   ETH        122.17M/  100.12M |    160.14M/   91.84M |    122.17M/  100.12M |      0.97M/    0.92M |    122.17M/  100.12M
+   EUR          3.92M/    3.50M |     68.46M/   43.17M |     62.06M/   62.53M |      4.73M/    3.07M |     62.06M/   52.69M
+   FDUSD       41.09M/   40.92M |    258.43M/   91.76M |    215.83M/  159.90M |      0.47M/    0.42M |    215.83M/  159.90M
+   SOL          2.80M/    2.65M |      3.89M/    2.83M |      2.80M/    2.65M |      0.63M/    0.52M |      2.80M/    2.65M
+   USDC      2195.97M/ 2307.16M |   4941.80M/ 3083.32M |   3474.19M/ 2763.97M |     12.23M/    7.32M |   3474.19M/ 2763.97M
+   XRP          2.40M/    2.29M |      3.26M/    2.14M |      2.40M/    2.29M |      0.15M/    0.12M |      2.40M/    2.16M
+   L1/Huber cost / best benchmark cost (median over asset-days): calm 0.80x, stressed 1.00x
+   L1/Huber is the most expensive mark to move in 13/96 asset-days (calm), 51/96 (stressed)
+   published (calm) certificate overstates the stressed cost by: median 1.21x [10th-90th pct 0.95x - 2.00x]
+   Min-cut lower bound <= exact cheapest cut attack in 96/96 stressed cases and 96/96 calm cases
+   stress-designed weights (re-weighted by stressed depth) vs calm weights, stressed attack: median 1.00x the cost
+   rank stability of assets' certificates, calm vs stressed (Spearman, mean over days): 0.98
+
+3) Precision in normal times: MSE (bp^2) vs the USDT-book mid h s later, mean over days; ratio to single book
+   h=10s       Huber network |         L1 network | L2 network (Kalman |    VW mean (1-hop) |        single book | weighted median (1
+   BNB                 0.991 |              1.000 |              0.994 |              0.990 |              1.000 |              1.000
+   BTC                 0.994 |              1.000 |              0.988 |              0.991 |              1.000 |              1.000
+   ETH                 0.996 |              1.000 |              0.996 |              0.995 |              1.000 |              1.000
+   EUR                 4.436 |              5.382 |              1.247 |              4.311 |              1.000 |              5.384
+   FDUSD              48.391 |             76.394 |              6.496 |             48.797 |              1.000 |             76.447
+   SOL                 0.998 |              1.000 |              1.006 |              1.000 |              1.000 |              1.000
+   USDC               55.875 |            133.513 |              6.614 |             66.704 |              1.000 |            141.616
+   XRP                 0.995 |              1.000 |              0.993 |              0.995 |              1.000 |              1.000
+   h=60s       Huber network |         L1 network | L2 network (Kalman |    VW mean (1-hop) |        single book | weighted median (1
+   BNB                 0.999 |              1.000 |              0.998 |              0.998 |              1.000 |              1.000
+   BTC                 0.998 |              1.000 |              0.994 |              0.998 |              1.000 |              1.000
+   ETH                 0.999 |              1.000 |              0.998 |              0.999 |              1.000 |              1.000
+   EUR                 1.614 |              1.798 |              1.005 |              1.592 |              1.000 |              1.798
+   FDUSD               8.611 |             13.196 |              1.794 |              8.682 |              1.000 |             13.204
+   SOL                 1.000 |              1.000 |              1.001 |              1.000 |              1.000 |              1.000
+   USDC               11.052 |             25.382 |              1.963 |             13.033 |              1.000 |             26.878
+   XRP                 0.999 |              1.000 |              0.997 |              0.999 |              1.000 |              1.000

@@ -1,0 +1,47 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Design guidance}
+The results translate into six rules for venues, lenders, and oracle designers.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Weight books by depth, not by precision.}
+Precision weights minimise noise but hand large weight to quiet, thin books.
+\Cref{tab:cost} shows that such marks are the easiest to manipulate.
+\item \emph{Use a Huber mark with a threshold near the liquidation buffer.}
+For one asset, it keeps the manipulation cost of the best linear mark for moves below the threshold.
+On the test network no cheaper attack was found.
+In the tests, it also caps the effect of a glitch in any minority book at 1.03 times the threshold.
+\item \emph{Compute and monitor the certificate.}
+The minimum cut of each asset shows which books can move its mark.
+A venue can compare this capital with the profit that a given move would unlock.
+If the profit is larger, the asset is under-secured as collateral.
+\item \emph{Add outside price sources where one book dominates.}
+Inside one venue, most assets have a dominant book (\cref{tab:census}).
+Other venues or redemption rates can raise the cut.
+They protect against a local crash only with more than half of the cut weight.
+\item \emph{Apply stress haircuts to dollar certificates.}
+Normal volatility changes certificates little.
+In the crash of 10 October 2025, liquid crypto books kept only a third to a seventh of their effective depth.
+\item \emph{Use time where latency allows.}
+A Laplace state-space window forces an attack to last a computable number of seconds.
+\end{enumerate}
+
+\subsection{Limitations}
+The structural results are exact, but the dollar figures rest on a linear cost model.
+Real books are not flat, and depth itself responds to volatility.
+The paper measures this response but cannot remove it.
+Price-impact regressions fail for pegged books, whose prices barely move on calm days.
+Free order-book snapshots exist only for the first day of each month, so the depth of pegged books is measured once.
+
+The tests cover one venue.
+Mark prices of perpetual futures often use indices across several venues, which the paper does not test.
+Outside edges enter the case study only as redemption rates with a fixed price.
+A redemption edge can also hide a genuine depeg.
+If redemption is gated or suspended, the edge must lose its weight, or the mark will stay at par.
+The certificate makes this choice explicit but cannot make it.
+
+For one asset, the Huber results are theorems.
+On the full network, the cost result is numerical, although no tested case violates it.
+The network fault bound requires that the faulty book be the only large residual.
+The bound itself held, within solver tolerance, for every tested book below half of every cut through it.
+Finally, the case study is a single event with five pegged assets.
+It illustrates the theory but does not estimate how often such events occur.

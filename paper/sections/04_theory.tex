@@ -1,0 +1,166 @@
+\section{Theory}\label{sec:theory}
+
+This section states the results.
+\Cref{app:proofs} gives the proofs.
+Throughout, $\TV_w(u)=\sum_e w_e|(B^\top u)_e|$ denotes the weighted total variation of a value vector $u$.
+
+\subsection{Which books can move an L1 mark}
+
+\begin{lemma}[Coarea on a graph]\label{lem:coarea}
+For any $u\in\R^{n+1}$,
+$\TV_w(u)=\int_{-\infty}^{\infty} w\bigl(\bd\{v:\,u_v>t\}\bigr)\,\dd t$.
+\end{lemma}
+
+The lemma says that total variation adds up the weights of the cuts swept by the level sets of $u$.
+The main result follows from it.
+
+\begin{theorem}[Min-cut certificate]\label{thm:mincut}
+Let $\hat\varphi$ be the L1 mark.
+Let $a=\hat\varphi(y)$, $b=\hat\varphi(y+\delta)$, and $u=b-a$.
+Then $\TV_w(u)\le 2\sum_e w_e|\delta_e|+2R(y)$.
+Hence, if $|u_i|\ge\Delta$,
+\begin{equation}\label{eq:certificate}
+\sum_e w_e|\delta_e|\ \ge\ \frac{\Delta}{2}\,C_w(i)-R(y).
+\end{equation}
+\end{theorem}
+
+The bound needs no model of the attacker.
+It holds for any attack and any honest prices.
+The residual mass $R$ is small in practice, because honest quotes are nearly arbitrage-free.
+
+\begin{corollary}[Capital and optimal weights]\label{cor:capital}
+Under the depth cost of \eqref{eq:depth}, moving the L1 mark of asset $i$ by $\Delta$ costs at least
+$\min_e(\kappa_e/w_e)\,[\tfrac{\Delta}{2}C_w(i)-R(y)]$.
+Depth weights $w=\kappa$ maximise the leading term.
+With $R=0$, they give the largest bound, $\tfrac{\Delta}{2}C_\kappa(i)$.
+\end{corollary}
+
+For one asset traded in several books, the L1 mark is a weighted median.
+The corollary then parallels, under a linear cost model, the result of \citet{muller2026cost} for weighted medians.
+
+\begin{corollary}[Huber certificate]\label{cor:huber}
+The Huber mark with threshold $\theta$ obeys \eqref{eq:certificate} with the extra term
+$-\tfrac{3}{4}\,\theta\sum_e w_e$ on the right-hand side.
+\end{corollary}
+
+The extra term sums over all books.
+The bound is therefore informative only when $\Delta\,C_w(i)$ is large relative to $\tfrac32\theta\sum_e w_e$.
+For thresholds near a liquidation buffer, \cref{thm:huberstar} below gives the relevant guarantee instead.
+
+\begin{lemma}[Majority rule]\label{lem:majority}
+Let $y$ be arbitrage-free and let the books in a set $A$ shift by arbitrary amounts.
+If $2\,w(A\cap\bd S)<w(\bd S)$ for every nonempty set $S$ with $0\notin S$, no mark moves.
+\end{lemma}
+
+\begin{proposition}[Single-book law and tightness]\label{prop:singlebook}
+Let $y$ be arbitrage-free and let a fault shift only book $e$.
+Let $S^\star$ minimise $w(\bd S)-2w_e\,\mathbf 1[e\in\bd S]$ over sets $S$ with $0\notin S$.
+If $S^\star$ is unique, the marks of the assets in $S^\star$ move with the fault and all other marks stay put.
+In particular, no mark moves if $2w_e<w(\bd S)$ for every $S$ whose cut contains $e$.
+Conversely, let books $A\subset\bd S$ with $2w(A)>w(\bd S)$ shift by the same amount in the direction of $S$.
+Then the old marks are no longer optimal.
+\end{proposition}
+
+Together, the two results give a sharp rule.
+A set of books can move a mark only if it holds at least half the weight of some cut.
+The bound in \cref{thm:mincut} is therefore tight up to a factor of two.
+
+\subsection{Paid attacks against glitches}
+
+\begin{proposition}[Linear marks]\label{prop:linear}
+Let $\hat\varphi=Hy$ be the linear mark with weights $w$.
+A fault of size $F$ in book $e$ moves the mark of asset $i$ by $H_{ie}F$.
+The manipulation cost is $C_i(\Delta)=\Delta/\max_e(|H_{ie}|/\kappa_e)$.
+Consider one asset observed through several books, with the other legs held fixed.
+Let $W=\sum_e\kappa_e$ be their total depth.
+Among all weightings, depth weights give the largest cost, $C_i(\Delta)=\Delta W$.
+The weighted median with depth weights costs between $\Delta W/2$ and $\Delta W$.
+\end{proposition}
+
+The proposition exposes a trade-off.
+For one asset, a depth-weighted linear mark is the hardest mark to move with paid trades.
+Yet any glitch passes through it in proportion to the book's weight.
+A median ignores minority glitches but can cost as little as half as much to move.
+The Huber mark resolves the trade-off.
+
+\begin{theorem}[Huber marks for one asset]\label{thm:huberstar}
+Consider one asset observed through several books, with the other legs held fixed.
+Let the books carry depth weights, total depth $W$, and shares $s_e=\kappa_e/W$.
+Let the honest implied values coincide.
+\begin{enumerate}[label=(\alph*)]
+\item If $\Delta\le\theta$, every attack that moves the Huber mark by at least $\Delta$ costs at least $\Delta W$.
+This equals the largest cost of any linear mark.
+\item A fault of any size in a book with share $s_e<1/2$ moves the Huber mark by at most $\theta\,s_e/(1-s_e)$.
+\end{enumerate}
+\end{theorem}
+
+On a general network the second part takes a form that involves the effective resistance.
+Let $H$ be the depth-weighted linear operator.
+Let $\Reff(e)$ be the effective resistance between the two ends of book $e$, with conductances $\kappa$.
+The \emph{leverage} of book $e$ is $h_e=\kappa_e\Reff(e)$.
+It is the share of a book's fitted price that its own quote supplies.
+The rest comes from parallel routes.
+A book that lies on a loop has $h_e<1$.
+
+\begin{proposition}[Huber fault response on a network]\label{prop:hubernet}
+Let honest prices be arbitrage-free, and let book $e$ lie on a loop.
+Let a fault in book $e$ leave $e$ as the only book with a residual above $\theta$.
+Then the Huber mark of asset $i$ moves by at most $\theta\,|H_{ie}|/(1-h_e)$.
+Equality holds once the fault exceeds $\theta/(1-h_e)$.
+\end{proposition}
+
+For one asset with legs held fixed, $H_{ie}=h_e=s_e$, and the bound reduces to \cref{thm:huberstar}(b).
+\Cref{sec:results} checks the bound for every book that holds less than half of every cut through it.
+
+\subsection{Adding time}
+
+A mark that updates every second can also pool evidence over time.
+Let the asset values follow a Laplace random walk with weight $\tau_v$ for asset $v$.
+Let the window start from the previous estimate, as an online filter does.
+The most likely path then solves
+\begin{equation}\label{eq:spacetime}
+\min_{\varphi_1,\dots,\varphi_T}\ \sum_{t=1}^{T}\sum_{e} w_e\bigl|y_{e,t}-(B^\top\varphi_t)_e\bigr|
++\sum_{t=0}^{T-1}\sum_{v}\tau_v\,|\varphi_{v,t+1}-\varphi_{v,t}|,
+\end{equation}
+with $\varphi_0$ fixed at the previous estimate.
+This is the L1 mark on a space-time graph.
+Its temporal edges carry weight $\tau_v$ and cannot be attacked.
+The Gaussian version of \eqref{eq:spacetime} is the Kalman smoother.
+
+\begin{theorem}[Duration threshold]\label{thm:spacetime}
+\Cref{thm:mincut} holds on the space-time graph for attacks on books.
+Let honest prices be arbitrage-free and constant over the window, with $\varphi_0$ equal to the honest value.
+Let an attack shift books $A\subset\bd S$ by $\Delta$, in the direction of $S$, during the last $d$ steps.
+\begin{enumerate}[label=(\alph*)]
+\item If
+\begin{equation}\label{eq:duration}
+d\,\bigl(2\,w(A)-w(\bd S)\bigr)>\tau(S),\qquad \tau(S)=\sum_{v\in S}\tau_v,
+\end{equation}
+shifting the marks of $S$ by $\Delta$ over the last $d$ steps lowers the objective.
+The decrease is at least $\Delta[d(2w(A)-w(\bd S))-\tau(S)]$, so the honest path is not optimal.
+\item Suppose every space-time set $Q$ that avoids the fixed nodes has an attacked weight below half of its cut weight.
+Then the honest path is the unique optimum, and no mark moves.
+For $Q=S\times\{T-d+1,\dots,T\}$, this condition is the reverse of \eqref{eq:duration}.
+\end{enumerate}
+\end{theorem}
+
+The weight $\tau_v$ is the number of seconds of full-cut evidence that the prior is worth.
+An attack on a whole cut must last longer than $\tau(S)/w(\bd S)$ seconds.
+\Cref{sec:results} confirms that beyond this threshold the final marks move by exactly $\Delta$.
+For a single asset, the mark acts as a median in time.
+A time-weighted average, by contrast, moves in proportion to the attack's length.
+
+\begin{remark}[Precision]\label{rem:precision}
+Let books carry independent noise with variances $1/w_e$.
+The least-squares estimate of $\varphi_i-\varphi_j$ then has variance $\Reff(i,j)$ with conductances $w$
+\citep{barooah2007estimation}.
+Each independent route between two assets lowers this resistance.
+Precision therefore favours precision weights $w_e=1/\sigma_e^2$.
+\Cref{sec:results} shows that these weights make the mark cheap to manipulate.
+\end{remark}
+
+\paragraph{Computation.}
+The L1 mark is a linear program.
+The Huber mark is computed by iteratively reweighted least squares.
+The certificate needs one max-flow computation per asset.
+\Cref{sec:census} reports the running times on the full Binance listing.

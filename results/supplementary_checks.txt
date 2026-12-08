@@ -1,0 +1,25 @@
+A. 9 Oct 2025, exact-LP L1 mark (volume weights), -90% crash of the asset's USDT book
+   ETH    book weight / min-cut weight = 0.4773; L1 mark move = +0.000000%
+   SOL    book weight / min-cut weight = 0.4792; L1 mark move = +0.000000%
+   WBETH  book weight / min-cut weight = 0.1319; L1 mark move = +0.000000%
+   BNSOL  book weight / min-cut weight = 0.5067; L1 mark move = -90.000000%
+
+B. 10 Oct 2025 21:00-22:30 UTC: traded volume in USD
+   USDEUSDT   $   558.4M
+   USDEUSDC   $    47.7M
+   WBETHUSDT  $   406.9M
+   WBETHETH   $   115.5M
+   BNSOLUSDT  $   187.9M
+   BNSOLSOL   $    14.8M
+   redemption multiple 1.05: worst deviation of the L1 mark from fundamental (unrounded)
+     WBETH  worst -0.922%; own USDT book: minutes more than 10% below fundamental 36.8
+     BNSOL  worst -0.227%; own USDT book: minutes more than 10% below fundamental 36.0
+     USDE   worst -0.000%; own USDT book: minutes more than 10% below fundamental 17.3
+
+C. one-hop weighted mean / depth-weighted linear network mark (cost to move 1%): mean costlier in 41/48 asset-days; max ratio 1.104 (('2026-09-01', 'USDC')); by asset median: BNB 1.000, BTC 0.065, ETH 1.002, EUR 1.006, FDUSD 1.013, SOL 1.000, USDC 1.094, XRP 1.000
+
+D. Huber certificate lower bound positive in 34/384 cases; never above the attack found: 384/384
+
+E. worst linear glitch response: +154.9% for asset USDC after a -90% glitch in BTC/USDC (share 0.453), day 2026-07-01
+
+F. normal times (12 days, every 2 s): largest residual of the depth-weighted linear mark = 0.2790%; 99.9th pct of the per-second max residual (worst day) = 0.0982%. Huber at theta = 1% equals the linear mark whenever all residuals are below 1%.

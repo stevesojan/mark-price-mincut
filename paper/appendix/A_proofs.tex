@@ -1,0 +1,168 @@
+\section{Proofs}\label{app:proofs}
+
+Throughout, $f_y(\varphi)=\sum_e w_e|y_e-(B^\top\varphi)_e|$ is the L1 objective.
+All value vectors satisfy $\varphi_0=0$.
+Let $\tilde B$ be $B$ without the row of asset $0$, and let $W=\operatorname{diag}(w)$.
+
+\begin{proof}[Proof of \cref{lem:coarea}]
+Take a book $e$ with ends $a$ and $b$.
+Its term $|u_a-u_b|$ equals the length of the interval between $u_a$ and $u_b$.
+For each $t$ in that interval, exactly one end lies in $\{u>t\}$, so $e\in\bd\{u>t\}$.
+For every other $t$, both ends lie on the same side.
+Hence $|u_a-u_b|=\int\mathbf 1[e\in\bd\{u>t\}]\,\dd t$.
+Multiplying by $w_e$ and summing over books gives the claim.
+The identity holds book by book, so it also holds for signed weights.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mincut}]
+Optimality of $b$ and then the triangle inequality give
+\[
+f_{y+\delta}(b)\le f_{y+\delta}(a)\le f_y(a)+\textstyle\sum_e w_e|\delta_e| = R(y)+\sum_e w_e|\delta_e|.
+\]
+For each book, $|y_e+\delta_e-(B^\top b)_e|\ge|(B^\top u)_e|-|y_e-(B^\top a)_e|-|\delta_e|$.
+Summing with weights gives $f_{y+\delta}(b)\ge\TV_w(u)-R(y)-\sum_e w_e|\delta_e|$.
+The two displays yield $\TV_w(u)\le 2\sum_e w_e|\delta_e|+2R(y)$.
+
+Now let $u_i\ge\Delta>0$.
+For every $t\in[0,\Delta)$, the set $\{u>t\}$ contains $i$ but not asset $0$, because $u_0=0$.
+Its cut weight is therefore at least $C_w(i)$.
+\Cref{lem:coarea} gives $\TV_w(u)\ge\Delta\,C_w(i)$, and \eqref{eq:certificate} follows.
+If $u_i\le-\Delta$, the same argument applies to $-u$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:capital}]
+The attack cost satisfies
+\[
+\textstyle\sum_e\kappa_e|\delta_e|=\sum_e(\kappa_e/w_e)\,w_e|\delta_e|\ge\min_e(\kappa_e/w_e)\sum_e w_e|\delta_e|.
+\]
+\Cref{thm:mincut} bounds the last sum.
+For the leading term, let $S$ attain $C_\kappa(i)$.
+Then
+\[
+\min_e(\kappa_e/w_e)\,C_w(i)\le\min_e(\kappa_e/w_e)\,w(\bd S)\le\kappa(\bd S)=C_\kappa(i).
+\]
+So depth weights maximise the leading term.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:huber}]
+Write $h_y(\varphi)=\sum_e w_e\rho_\theta(y_e-(B^\top\varphi)_e)$.
+Since $|r|-\theta/2\le\rho_\theta(r)\le|r|$, the bounds $f_y-K\le h_y\le f_y$ hold with $K=\tfrac{\theta}{2}\sum_e w_e$.
+Let $a'$ and $b'$ minimise $h_y$ and $h_{y+\delta}$, and let $a$ minimise $f_y$.
+Then
+\[
+f_{y+\delta}(b')\le h_{y+\delta}(b')+K\le h_{y+\delta}(a')+K\le f_{y+\delta}(a')+K\le f_y(a')+\textstyle\sum_e w_e|\delta_e|+K,
+\]
+and $f_y(a')\le h_y(a')+K\le h_y(a)+K\le f_y(a)+K=R(y)+K$.
+The triangle step of \cref{thm:mincut} gives
+\[
+\TV_w(b'-a')\le f_{y+\delta}(b')+f_y(a')+\textstyle\sum_e w_e|\delta_e|\le 2\sum_e w_e|\delta_e|+2R(y)+3K.
+\]
+\Cref{lem:coarea} then yields $\sum_e w_e|\delta_e|\ge\tfrac{\Delta}{2}C_w(i)-R(y)-\tfrac{3}{4}\theta\sum_e w_e$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:majority}]
+Let $y=B^\top\varphi^\star+\delta$ with $\delta$ supported on $A$.
+Write $\varphi=\varphi^\star+u$ and $x=B^\top u$.
+Then
+\[
+f_y(\varphi)-f_y(\varphi^\star)=\sum_{e\notin A}w_e|x_e|+\sum_{e\in A}w_e\bigl(|\delta_e-x_e|-|\delta_e|\bigr)
+\ \ge\ \sum_{e\notin A}w_e|x_e|-\sum_{e\in A}w_e|x_e|.
+\]
+Apply \cref{lem:coarea} with the signed weights $c_e=w_e$ off $A$ and $c_e=-w_e$ on $A$.
+The right-hand side equals $\int c(\bd S_t)\,\dd t$ with $S_t=\{u>t\}$ and $c(\bd S)=w(\bd S\setminus A)-w(\bd S\cap A)$.
+For $t\ge0$, the set $S_t$ excludes asset $0$.
+For $t<0$, its complement excludes asset $0$ and has the same cut.
+By assumption, $c(\bd S)>0$ for every such nonempty set.
+If $u\ne0$, these sets are nonempty for all $t$ in an interval of positive length.
+Hence $f_y(\varphi)>f_y(\varphi^\star)$, and $\varphi^\star$ is the unique minimiser.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:singlebook}]
+Let $y=B^\top\varphi^\star+\delta\,\mathbf 1_e$ with $\delta>0$, and write $\varphi=\varphi^\star+u$.
+Let $x=(B^\top u)_e$.
+Then $f_y(\varphi)-f_y(\varphi^\star)=\TV_w(u)+w_e(|\delta-x|-|x|-\delta)$.
+The last bracket equals $-2\min(\max(x,0),\delta)$.
+Let $S_s=\{u>s\}$ and let $L$ be the length of the set of levels $s$ at which $S_s$ cuts $e$ with $b(e)$ inside.
+Then $\max(x,0)=L$.
+Define $\mu(s)=w(\bd S_s)-2w_e\mathbf 1[e\in\bd S_s]$ on that set and $\mu(s)=w(\bd S_s)$ elsewhere.
+For $s\ge0$ the set $S_s$ excludes asset $0$.
+For $s<0$, its complement excludes asset $0$ and has the same cut.
+Hence $\mu(s)\ge m^\star$ on the cutting set, where $m^\star\le 0$ is the minimum in the statement.
+\Cref{lem:coarea} gives
+\[
+f_y(\varphi)-f_y(\varphi^\star)\ \ge\ L\,m^\star+2w_e\bigl(L-\min(L,\delta)\bigr)\ \ge\ \delta\,m^\star,
+\]
+because $m^\star\le0$ and $m^\star+2w_e\ge0$.
+The value $\delta m^\star$ is attained by shifting the assets of $S^\star$ by $\pm\delta$.
+Equality forces almost every level set of a minimiser to equal $S^\star$ on a range of length $\delta$.
+With a unique $S^\star$, the minimiser is therefore this shift.
+If $2w_e<w(\bd S)$ for every cut containing $e$, then \cref{lem:majority} with $A=\{e\}$ gives the claim.
+
+For the converse, let books $A\subset\bd S$ with $2w(A)>w(\bd S)$ shift by $\Delta$ in the direction of $S$.
+Shifting $S$ by $\Delta$ changes the objective by $\Delta\,[w(\bd S\setminus A)-w(A)]<0$.
+Hence the old marks are no longer optimal.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:linear}]
+The linear mark is $\hat\varphi=Hy$ with $H=(\tilde B W\tilde B^\top)^{-1}\tilde B W$.
+A fault $F\mathbf 1_e$ moves it by $FH_{\cdot e}$.
+The cheapest attack solves $\min\sum_e\kappa_e|\delta_e|$ subject to $\sum_e H_{ie}\delta_e=\Delta$.
+This linear program has a solution supported on one book, which gives $\Delta/\max_e(|H_{ie}|/\kappa_e)$.
+For one asset with the other legs fixed, the linear mark is $\sum_e s'_e x_e$ with weight shares $s'_e$.
+Here $x_e$ is the value implied by book $e$, and an attack on book $e$ shifts $x_e$ at cost $\kappa_e$ per unit.
+The cost is $\Delta\min_e\kappa_e/s'_e$.
+If $\kappa_e/s'_e>W$ held for every book, summing $\kappa_e>Ws'_e$ would give $W>W$.
+Hence the cost is at most $\Delta W$, with equality if and only if $s'_e=\kappa_e/W$.
+The depth-weighted median moves by $\Delta$ only when observations carrying more than half of $W$ move by $\Delta$.
+Its cost is thus the cheapest weight majority, which lies in $(\Delta W/2,\,\Delta W]$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:huberstar}]
+Let $\psi_\theta(r)=\rho_\theta'(r)=\max(-1,\min(1,r/\theta))$.
+The Huber mark $m$ solves $\sum_e\kappa_e\psi_\theta(x_e-m)=0$, and the honest mark is $0$.
+
+(a) The mark is unique, and hence continuous in the data, while some residual lies below $\theta$.
+If an attack moves the mark beyond $\Delta$, a scaled attack $t\delta$ with $t\in(0,1]$ moves it by exactly $\Delta$.
+That attack costs $t$ times as much, so it suffices to treat a move of exactly $\Delta\in(0,\theta]$.
+If $\delta_e\ge0$, then $\delta_e-\Delta\ge-\theta$ and $\psi_\theta(\delta_e-\Delta)\le(\delta_e-\Delta)/\theta$.
+If $\delta_e<0$, monotonicity gives $\psi_\theta(\delta_e-\Delta)\le-\Delta/\theta\le(|\delta_e|-\Delta)/\theta$.
+Summing, $0\le\sum_e\kappa_e(|\delta_e|-\Delta)/\theta$, so $\sum_e\kappa_e|\delta_e|\ge\Delta W$.
+Shifting every book by $\Delta$ attains this cost.
+
+(b) Let a fault $F>0$ hit a book with share $s<1/2$.
+The new mark $m\ge0$ solves $(1-s)\,\psi_\theta(-m)+s\,\psi_\theta(F-m)=0$.
+If $m>\theta$, the first term equals $-(1-s)$, which would require $\psi_\theta=(1-s)/s>1$.
+Hence $m\le\theta$ and $m=\theta s\,\psi_\theta(F-m)/(1-s)\le\theta s/(1-s)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:hubernet}]
+The Huber mark satisfies $\tilde B W\psi_\theta(r)=0$ with residuals $r=y-B^\top\hat\varphi$.
+Suppose only book $e$ has $|r_e|>\theta$.
+Then $\psi_\theta(r_e)=(r_e-c)/\theta$ with $c=r_e-\theta\sgn(r_e)$, and $\psi_\theta(r_f)=r_f/\theta$ elsewhere.
+The condition is the least-squares normal equation for the data $y^\ast=y-c\,\mathbf 1_e$.
+So $\hat\varphi-\varphi^\star=H_{\cdot e}\,v$ with $v=F-c$, where $F$ is the fault.
+The fitted change of book $e$ equals $h_e v$, with $h_e=(\tilde B^\top H)_{ee}$.
+The residual is $r_e=F-h_e v$, so $v=F-r_e+\theta\sgn(r_e)=h_e v+\theta\sgn(r_e)$.
+A book on a loop has $h_e<1$, so $|v|=\theta/(1-h_e)$ and the mark moves by $\theta|H_{ie}|/(1-h_e)$.
+A smaller fault keeps $|r_e|\le\theta$, so $|F|(1-h_e)\le\theta$ and the move $|H_{ie}F|$ obeys the same bound.
+Finally, $h_e=w_e\,(\tilde B^\top(\tilde B W\tilde B^\top)^{-1}\tilde B)_{ee}=w_e\Reff(e)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:spacetime}]
+Build a graph with one node $(v,t)$ for each asset and time.
+Spatial edges $(e,t)$ carry data $y_{e,t}$ and weight $w_e$.
+Temporal edges join $(v,t)$ and $(v,t+1)$ with data $0$ and weight $\tau_v$.
+The numeraire at every time and all assets at time $0$ are fixed, and they form the root set.
+Objective \eqref{eq:spacetime} is the L1 objective of this graph.
+The proofs of \cref{lem:coarea,thm:mincut,lem:majority} hold verbatim with a root set in place of a root node.
+
+(a) Shift the assets of $S$ by $\Delta$ during the last $d$ steps.
+Each of these steps changes the spatial term by $\Delta[w(\bd S\setminus A)-w(A)]$.
+One temporal jump per asset of $S$ adds $\Delta\tau(S)$.
+The total change is $-\Delta[d(2w(A)-w(\bd S))-\tau(S)]$, which is negative under \eqref{eq:duration}.
+
+(b) The honest path fits every book and has no temporal variation.
+\Cref{lem:majority} on the space-time graph shows that it remains the unique optimum under the stated condition.
+For $Q=S\times\{T-d+1,\dots,T\}$, the cut weight is $d\,w(\bd S)+\tau(S)$ and the attacked weight is $d\,w(A)$.
+The condition $2d\,w(A)<d\,w(\bd S)+\tau(S)$ is the reverse of \eqref{eq:duration}.
+\end{proof}

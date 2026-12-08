@@ -1,0 +1,84 @@
+\section{Introduction}\label{sec:intro}
+
+A mark price is the reference price that a trading venue uses to value positions.
+Perpetual futures use it to compute margin.
+Cross-margin accounts use it to value collateral.
+Lending protocols use it to decide when a loan becomes unsafe.
+When the mark crosses a threshold, the venue liquidates the position at market prices.
+The mark price is therefore a single number with large consequences.
+
+Two kinds of failure can push a mark away from fair value.
+The first is a paid attack.
+An attacker trades against thin order books until the mark moves, then profits elsewhere.
+In October 2022, a trader moved the price of a thin token and used it as inflated collateral.
+The U.S. Securities and Exchange Commission alleges a resulting loss of about \$116 million \citep{sec2023mango}.
+The second kind of failure costs nothing to produce.
+A book shows a wrong price because of a glitch, a stale quote, or a local crash.
+On 10 October 2025, three collateral assets collapsed on Binance while other markets held.
+Binance valued collateral with its own books and liquidated many accounts.
+It later paid about \$283 million in compensation \citep{theblock2025binance}.
+
+Both failures share one structure.
+An exchange lists many trading pairs between many assets.
+These pairs form a network, and the mark of an asset is an estimate drawn from that network.
+Some sets of books can move the estimate, and other sets cannot.
+This paper asks a precise question.
+Which sets of order books can move a mark price, and how much capital does that take?
+
+The answer depends on the estimator.
+The paper studies the estimators that venues and oracles use in practice.
+These include a single book, averages and medians of quotes, and network estimators.
+A network estimator fits one value per asset to all books at once.
+Least squares gives the Gaussian state-space or Kalman update.
+Least absolute deviations gives the Laplace counterpart.
+The Huber loss lies between the two.
+
+\paragraph{Contributions.}
+The paper makes five contributions.
+\begin{enumerate}[leftmargin=*]
+\item \emph{An exact cut theory.}
+For least-absolute-deviation marks, a minimum-cut condition decides which books can move each mark
+(\cref{thm:mincut,lem:majority,prop:singlebook}).
+A coarea argument turns the cut weight into a certified lower bound on manipulation capital.
+A max-flow computation gives this certificate for every asset in milliseconds.
+\item \emph{A cost--fault trade-off and its resolution.}
+For one asset, depth-weighted linear marks are the most expensive to move with paid trades (\cref{prop:linear}).
+They pass any glitch through in proportion, however.
+Absolute-deviation marks ignore minority glitches but can cost as little as half as much to move.
+A depth-weighted Huber mark keeps both strengths for moves below its threshold
+(\cref{thm:huberstar,prop:hubernet}).
+\item \emph{Time.}
+A Laplace state-space model adds time to the network.
+An attack then has to last longer than a computable duration (\cref{thm:spacetime}).
+\item \emph{Numerical checks.}
+Checks on thirteen days of Binance quote data find no violation of any result.
+The single-book law holds in 14,400 of 14,400 cases.
+No random attack below the bound succeeds in 6,960 trials.
+The duration threshold holds in 118 of 118 cases.
+\item \emph{Two cautionary findings and a case study.}
+Precision-weighted network marks are cheaper to manipulate than a single book in 45 of 48 cases.
+One book dominates 99\% of the assets listed on Binance spot.
+For such assets, a network mark from one venue adds little protection.
+In the depeg of 10 October 2025, the failing assets had the smallest certificates beforehand.
+Redemption edges protect the marks exactly when the theory says they should.
+\end{enumerate}
+
+\paragraph{Why it matters.}
+Forced liquidations transfer wealth from users to liquidators and market makers.
+They also feed back into prices and can trigger further liquidations \citep{brunnermeier2009market}.
+A mark that one thin book can move therefore creates risk for the whole venue.
+The certificate gives exchanges, lenders, and regulators a simple audit tool.
+It shows how much capital moves each mark and which outside price sources would raise that amount.
+Such transparency matters most for retail users, who rarely see how a venue builds its prices.
+The same logic applies beyond crypto.
+Foreign-exchange cross rates, index providers, and lending protocols all build reference prices from networks of quotes.
+
+\paragraph{Outline.}
+\Cref{sec:related} reviews related work.
+\Cref{sec:setting} defines the network, the estimators, and the threat models.
+\Cref{sec:theory} states the theory.
+\Cref{sec:data} describes the data and the test design.
+\Cref{sec:results} reports the results.
+\Cref{sec:discussion} discusses design guidance and limitations.
+\Cref{sec:conclusion} concludes.
+\Cref{app:proofs} contains the proofs, and \cref{app:details} gives implementation details.

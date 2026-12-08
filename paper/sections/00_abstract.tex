@@ -1,0 +1,26 @@
+\begin{abstract}
+Exchanges and lending protocols liquidate positions when a mark price crosses a threshold.
+If one thin order book can move that mark, the mark invites manipulation.
+It also turns local glitches into forced liquidations.
+This paper asks which sets of order books can move a mark price, and at what cost.
+It models an exchange as a network of assets joined by order books.
+A mark price is then an estimator on this network.
+For least-absolute-deviation marks, a minimum-cut condition decides which books can move the mark.
+A coarea argument turns this condition into a certified lower bound on manipulation capital.
+For one asset traded in several books, a depth-weighted linear mark resists paid attacks best.
+Yet any glitch passes through it in proportion to the book's weight.
+A depth-weighted Huber mark resolves this trade-off with one threshold.
+For one asset, it provably keeps the cost of the best linear mark for moves below the threshold.
+On the test network, no cheaper attack was found.
+In the tests, it also caps the effect of a glitch in any minority book at 1.03 times the threshold.
+A Laplace state-space version adds time and prices the duration of an attack.
+Numerical checks on thirteen days of Binance quote data find no violation of any bound.
+They also yield two cautionary findings.
+Precision-weighted network prices are cheaper to manipulate than a single book in 45 of 48 cases.
+One book dominates 99\% of the 547 assets on Binance spot.
+In the depeg of 10 October 2025, the three failing collateral assets had the smallest certificates of five pegged assets.
+Redemption edges with more than half the cut weight keep their marks within 1\%, as the theory predicts.
+\end{abstract}
+
+\noindent\textbf{Keywords:} mark price; oracle manipulation; market microstructure; robust estimation; minimum cut;
+Huber loss; state-space model; liquidation risk.

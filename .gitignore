@@ -1,0 +1,26 @@
+# raw data: downloaded by scripts/get_data.py (the API snapshot and the checksum list are part of the repository)
+data/*
+!data/binance_api_20261206/
+!data/MANIFEST.sha256
+
+# one-second price grids built from the raw data
+cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# PDFs are excluded except the paper figures, which the LaTeX source needs
+*.pdf
+!paper/figures/*.pdf
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk

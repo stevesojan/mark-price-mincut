@@ -1,0 +1,25 @@
+DURATION THEOREM (anchored space-time Laplace state-space), exact LP: outcome matches 'moves iff d > d*' in 118/118
+  2026-06-01 ETH   tau=10C share=1.00 d*= 10.00s -> d=8:holds, d=9:holds, d=11:moves, d=12:moves, d=16:moves
+  2026-06-01 ETH   tau=10C share=0.81 d*= 16.35s -> d=14:holds, d=15:holds, d=17:moves, d=18:moves, d=22:moves
+  2026-06-01 ETH   tau=30C share=1.00 d*= 30.00s -> d=28:holds, d=29:holds, d=31:moves, d=32:moves, d=36:moves
+  2026-06-01 ETH   tau=30C share=0.81 d*= 49.06s -> d=47:holds, d=48:holds, d=50:moves, d=51:moves, d=55:moves
+  2026-06-01 SOL   tau=10C share=1.00 d*= 10.00s -> d=8:holds, d=9:holds, d=11:moves, d=12:moves, d=16:moves
+  2026-06-01 SOL   tau=10C share=0.84 d*= 14.60s -> d=12:holds, d=13:holds, d=15:moves, d=16:moves, d=20:moves
+  2026-06-01 SOL   tau=30C share=1.00 d*= 30.00s -> d=28:holds, d=29:holds, d=31:moves, d=32:moves, d=36:moves
+  2026-06-01 SOL   tau=30C share=0.84 d*= 43.81s -> d=41:holds, d=42:holds, d=44:moves, d=45:moves, d=49:moves
+  2026-06-01 USDC  tau=10C share=1.00 d*= 10.00s -> d=8:holds, d=9:holds, d=11:moves, d=12:moves, d=16:moves
+  2026-06-01 USDC  tau=10C share=0.87 d*= 13.56s -> d=11:holds, d=12:holds, d=14:moves, d=15:moves, d=19:moves
+  2026-06-01 USDC  tau=30C share=1.00 d*= 30.00s -> d=28:holds, d=29:holds, d=31:moves, d=32:moves, d=36:moves
+  2026-06-01 USDC  tau=30C share=0.87 d*= 40.69s -> d=38:holds, d=39:holds, d=41:moves, d=42:moves, d=46:moves
+  2026-12-01 ETH   tau=10C share=1.00 d*= 10.00s -> d=8:holds, d=9:holds, d=11:moves, d=12:moves, d=16:moves
+  2026-12-01 ETH   tau=10C share=0.82 d*= 15.40s -> d=13:holds, d=14:holds, d=16:moves, d=17:moves, d=21:moves
+  2026-12-01 ETH   tau=30C share=1.00 d*= 30.00s -> d=28:holds, d=29:holds, d=31:moves, d=32:moves, d=36:moves
+  2026-12-01 ETH   tau=30C share=0.82 d*= 46.21s -> d=44:holds, d=45:holds, d=47:moves, d=48:moves, d=52:moves
+  2026-12-01 SOL   tau=10C share=1.00 d*= 10.00s -> d=7:holds, d=8:holds, d=11:moves, d=15:moves
+  2026-12-01 SOL   tau=10C share=0.92 d*= 12.01s -> d=10:holds, d=11:holds, d=13:moves, d=14:moves, d=18:moves
+  2026-12-01 SOL   tau=30C share=1.00 d*= 30.00s -> d=27:holds, d=28:holds, d=31:moves, d=35:moves
+  2026-12-01 SOL   tau=30C share=0.92 d*= 36.02s -> d=34:holds, d=35:holds, d=37:moves, d=38:moves, d=42:moves
+  2026-12-01 USDC  tau=10C share=1.00 d*= 10.00s -> d=8:holds, d=9:holds, d=11:moves, d=12:moves, d=16:moves
+  2026-12-01 USDC  tau=10C share=0.83 d*= 15.16s -> d=13:holds, d=14:holds, d=16:moves, d=17:moves, d=21:moves
+  2026-12-01 USDC  tau=30C share=1.00 d*= 30.00s -> d=28:holds, d=29:holds, d=31:moves, d=32:moves, d=36:moves
+  2026-12-01 USDC  tau=30C share=0.83 d*= 45.47s -> d=43:holds, d=44:holds, d=46:moves, d=47:moves, d=51:moves

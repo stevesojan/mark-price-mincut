@@ -1,0 +1,38 @@
+10 OCT 2025 UNDER REAL STRESS (effective depth = 1 / Kyle lambda, USD per unit log price)
+
+1) measured haircut per book, calm (9 Oct) -> crash (10 Oct 21:00-22:30)
+   USDEUSDT   calm    21595.3M  crash       0.00M  haircut 100.0%
+   USDEUSDC   calm        0.0M  crash       0.00M  haircut  63.8%
+   WBETHETH   calm        0.0M  crash       0.05M  haircut -7893.6%
+   WBETHUSDT  calm       85.1M  crash    1013.85M  haircut -1091.6%
+   BNSOLSOL   calm        0.0M  crash       0.00M  haircut  63.8%
+   BNSOLUSDT  calm        0.0M  crash     119.80M  haircut -21194994.4%
+   BTCUSDT    calm     5380.5M  crash    1978.68M  haircut  63.2%
+   ETHUSDT    calm     4568.9M  crash    1560.89M  haircut  65.8%
+   SOLUSDT    calm     1192.7M  crash     273.85M  haircut  77.0%
+   BNBUSDT    calm     1303.7M  crash     201.81M  haircut  84.5%
+   USDCUSDT   calm   526399.5M  crash  118564.09M  haircut  77.5%
+   FDUSDUSDT  calm    93934.6M  crash    3910.03M  haircut  95.8%
+   ETHBTC     calm        0.0M  crash       0.00M  haircut  75.1%
+   SOLETH     calm        0.1M  crash       0.00M  haircut  97.5%
+   all books: median haircut 77%; pegged-asset books median -514%
+
+2) certificate: USD to move a pegged asset's mark by 1% vs its underlying (exact cheapest cut-majority attack; lower bound in brackets)
+   weights = calm effective depth:
+     USDE  calm   215.953M [ 107.977M] | crash     0.000M [   0.000M] | overstatement 105665705.4x   (DEPEGGED)
+     WBETH calm     0.851M [   0.425M] | crash     0.000M [   0.000M] | overstatement 416313.7x   (DEPEGGED)
+     BNSOL calm     0.000M [   0.000M] | crash     0.000M [   0.000M] | overstatement    5.5x   (DEPEGGED)
+     USDC  calm  5263.995M [2832.112M] | crash  1185.641M [   0.000M] | overstatement    4.4x   (held)
+     FDUSD calm   939.346M [ 675.049M] | crash    39.100M [   0.000M] | overstatement   24.0x   (held)
+   weights = 9 Oct volume:
+     USDE  calm     4.619M [   0.000M] | crash     0.000M [   0.000M] | overstatement 2259845.1x   (DEPEGGED)
+     WBETH calm     0.000M [   0.000M] | crash     0.000M [   0.000M] | overstatement    2.8x   (DEPEGGED)
+     BNSOL calm     0.000M [   0.000M] | crash     0.000M [   0.000M] | overstatement    2.8x   (DEPEGGED)
+     USDC  calm    32.694M [   0.001M] | crash     4.723M [   0.000M] | overstatement    6.9x   (held)
+     FDUSD calm    21.446M [   0.002M] | crash     3.001M [   0.000M] | overstatement    7.1x   (held)
+
+3) genuine moves pass through (Huber network mark vs own USDT book, 21:00-22:30, 5-s steps)
+   BTC  own-book range during crash  12.2%; mark - book: median |dev|    0.6 bp, 99th pct   19.5 bp
+   ETH  own-book range during crash  16.3%; mark - book: median |dev|    0.6 bp, 99th pct   31.3 bp
+   SOL  own-book range during crash  17.0%; mark - book: median |dev|    0.8 bp, 99th pct   25.7 bp
+   BNB  own-book range during crash  38.5%; mark - book: median |dev|    0.5 bp, 99th pct    3.2 bp

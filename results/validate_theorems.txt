@@ -1,0 +1,21 @@
+PART 1  (12 days, 30 books, weights = displayed touch depth in USD, real noisy prices)
+  single-book law (exact LP, -90% shock): prediction matches 14400/14400 asset-level outcomes (100.0000%); near-tie cases skipped: 0
+  Min-cut bound: random attacks at 95% of the bound that moved an L1 mark by Delta=10%: 0
+  Huber certificate: same for the Huber mark: 0   (total random attacks 6960)
+  structured cut attacks: outcome matches 'moves iff attacked share of the cut > 1/2' in 96/96 (aimed below half) and 96/96 (aimed above half)
+
+PART 2  10 Oct 2025
+  a) ex-ante certificate C_w(asset, underlying) = min cut separating a pegged asset from its underlying
+     USDC  vs USDT: 9 Oct volume cut    4651.8M | 1 Oct visible bid depth of its books  114.72M, per-bp x100   443.87M (3/8 books)
+     FDUSD vs USDT: 9 Oct volume cut    7035.6M | 1 Oct visible bid depth of its books   34.80M, per-bp x100   115.86M (2/6 books)
+     USDE  vs USDT: 9 Oct volume cut     133.6M | 1 Oct visible bid depth of its books   14.55M, per-bp x100    51.68M (2/2 books)
+     WBETH vs ETH : 9 Oct volume cut      14.7M | 1 Oct visible bid depth of its books   18.06M, per-bp x100    64.86M (2/2 books)
+     BNSOL vs SOL : 9 Oct volume cut       3.8M | 1 Oct visible bid depth of its books    1.17M, per-bp x100     3.63M (2/2 books)
+     depegged on 10 Oct: USDE, WBETH, BNSOL; held: USDC, FDUSD
+  b) redemption-weight threshold (exact LP L1 mark, 10-s steps): worst deviation from fundamental / seconds more than 10% below; prediction: holds iff kappa = K / w(star) > 1 while all the asset's books are down
+     kappa 0.50: WBETH worst -81%, 2150s | BNSOL worst -72%, 1750s | USDE worst -34%, 1040s
+     kappa 0.80: WBETH worst -81%, 2090s | BNSOL worst -72%, 1750s | USDE worst -34%, 1040s
+     kappa 0.95: WBETH worst -81%, 2090s | BNSOL worst -72%, 1750s | USDE worst -34%, 1050s
+     kappa 1.05: WBETH worst -1%, 0s | BNSOL worst -0%, 0s | USDE worst -0%, 0s
+     kappa 1.25: WBETH worst -1%, 0s | BNSOL worst -0%, 0s | USDE worst -0%, 0s
+     kappa 2.00: WBETH worst -1%, 0s | BNSOL worst -0%, 0s | USDE worst -0%, 0s

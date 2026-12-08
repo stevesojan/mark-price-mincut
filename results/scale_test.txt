@@ -1,0 +1,6 @@
+FULL BINANCE SPOT COMPLEX (API snapshot): 548 assets, 1359 books (connected to USDT); 200 assets have a single book
+timing: L1 mark (exact LP) 38 ms; Huber mark (30 sparse IRLS steps) 16 ms; min-cut certificates for all 547 assets 0.05 s (0.1 ms each)
+census of 547 assets: single book 37%; one book holds > half its books' volume 62%; network-protectable (no book > half) 1%
+   network-protectable assets carry 3% of all book volume (by asset star volume)
+   protection multiplier = (min cut / 2) / own USDT-book volume, protectable assets: median 1.70x, 90th pct 2.24x
+   largest assets: BTC(40 books, dominated), USDC(264 books, dominated), ETH(27 books, dominated), USD1(34 books, dominated), SOL(16 books, dominated), U(52 books, dominated), XRP(14 books, dominated), TRY(307 books, protectable), ZEC(6 books, dominated), BNB(18 books, dominated), STRK(3 books, dominated), NEAR(8 books, dominated), BRL(18 books, dominated), FDUSD(32 books, protectable), RWUSD(1 books, single)

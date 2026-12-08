@@ -1,0 +1,49 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Price impact and depth.}
+\citet{kyle1985continuous} links the price impact of order flow to market depth.
+\citet{cont2014price} show that order-flow imbalance at the best quotes moves the mid-price linearly.
+The slope is inversely proportional to the depth at the best quotes.
+This paper uses that law as its cost model.
+Moving one book by a given log-return then takes order flow in proportion to the book's depth.
+
+\paragraph{Arbitrage across pairs and venues.}
+Prices of related pairs are tied by arbitrage.
+\citet{foucault2017toxic} show that stale quotes in a currency triangle expose liquidity providers to arbitrageurs.
+\citet{makarov2020trading} document large and persistent price gaps across cryptocurrency exchanges.
+Both strands motivate a network view of prices.
+Neither asks how a reference price should resist manipulation.
+
+\paragraph{Oracle manipulation.}
+Decentralised lending relies on on-chain price oracles.
+Time-weighted averages make a single-block attack expensive \citep{adams2020uniswap}.
+\citet{mackinga2022twap} show that such oracles can still be attacked more cheaply than commonly assumed.
+\citet{angeris2020improved} study when automated market makers give reliable prices.
+\citet{muller2026cost} price an oracle attack by the smallest loss the attacker must accept.
+For one asset across several pools and for star-shaped designs, they compare weighted means and medians.
+Weighting pools by liquidity makes the cheapest attack as costly as possible within these classes.
+They also account for dwell times and rate limits.
+The present paper extends the question to general networks of cross rates and to costless faults.
+It uses an order-book cost model and gives exact cut conditions.
+
+\paragraph{Robust estimation.}
+\citet{huber1964robust} introduces the Huber loss for robust location estimation.
+The breakdown point measures how much contamination an estimator tolerates \citep{donoho1983notion}.
+\citet{ellis1992leverage} relate leverage and breakdown in absolute-deviation regression to the design.
+Robust synchronisation recovers group elements from corrupted pairwise data
+\citep{wang2013exact,lerman2022robust}.
+Its exact-recovery results also depend on the graph and the corruption pattern.
+This paper gives an exact cut characterisation for incidence designs and prices it in market capital.
+
+\paragraph{Estimation on graphs.}
+Least squares on a graph from relative measurements has error equal to an effective resistance
+\citep{barooah2007estimation}.
+Combinatorial Hodge theory splits edge data into gradient and cyclic parts \citep{jiang2011statistical,lim2020hodge}.
+Arbitrage-free prices are exactly the gradient part.
+The Kalman filter is the recursive form of least squares in a linear Gaussian state-space model \citep{kalman1960new}.
+
+\paragraph{Total variation and cuts.}
+The coarea formula writes total variation as an integral of perimeters of level sets \citep{fleming1960integral}.
+On graphs, total-variation problems reduce to parametric minimum cuts \citep{hochbaum2001efficient,chambolle2009total}.
+The max-flow min-cut theorem computes the cuts \citep{ford1956maximal}.
+The proofs below use the coarea formula on the market network.

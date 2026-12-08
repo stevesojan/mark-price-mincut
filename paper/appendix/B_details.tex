@@ -1,0 +1,56 @@
+\section{Implementation details}\label{app:details}
+
+\paragraph{Prices.}
+Quotes come from the Tardis.dev files of Binance spot, on the exchange clock.
+Each one-second bucket keeps its last quote, and empty buckets carry the previous quote forward.
+Log mid-prices define $y$.
+For the case study, the last trade price in each second replaces the mid-price.
+
+\paragraph{Depth and stress.}
+The touch depth of a book is the mean of the bid and ask sizes, converted to US dollars.
+Conversion uses the base asset's USDT mid-price.
+The depth density $\kappa_e$ divides the daily median touch depth by the median relative spread.
+The stress window is the 30-minute window with the largest realised variance of one-second BTC/USDT returns.
+For the case study, effective depth is the inverse slope of a regression.
+It regresses ten-second log-price changes on signed dollar volume.
+
+\paragraph{Estimators.}
+L1 marks solve the linear program
+$\min\sum_e w_e t_e$ subject to $-t_e\le y_e-(B^\top\varphi)_e\le t_e$ with the HiGHS solver.
+Huber marks use iteratively reweighted least squares.
+The weight of book $e$ is $w_e\min(1/\theta,1/|r_e|)$, and iterations stop when values change by less than $10^{-11}$.
+One-hop marks combine each book of an asset with the other asset's USDT book.
+Precision weights are the inverse residual variances of a least-squares fit on the previous month's day.
+The fit iterates until the weights settle and corrects for leverage.
+
+\paragraph{Attack and fault tests.}
+Random attacks shift between one and six random books in random directions.
+Their size is scaled so that the weighted shift equals 95\% of the certified bound.
+Structured attacks shift the heaviest books of the cheapest cut.
+They stop just below or just above half of the cut weight.
+For Huber marks, the search covers three attack families.
+These are single-book pushes, pushes of every book in a cut, and pushes of a weight majority of a cut.
+Bisection finds the smallest push in each family that moves the mark by the target.
+The minimum over families is an upper bound on the true cost.
+\Cref{cor:huber} supplies a lower bound; it is positive in 34 of the 384 cases.
+
+\paragraph{Space-time tests.}
+The window starts from the honest value with an anchor weight $10^4$ times the book weights.
+Each test sets $\tau_v$ to a multiple of the total weight of the books of asset $v$.
+An exact linear program solves \eqref{eq:spacetime}.
+
+\paragraph{Census.}
+The census uses the public exchange-information and 24-hour ticker endpoints of Binance.
+It keeps trading spot pairs whose quote asset converts to USDT.
+Book weights are 24-hour quote volumes in US dollars.
+An asset counts as dominated when one of its books carries more than half of its book volume.
+Certificates use a max-flow routine with integer capacities in thousands of dollars.
+
+\paragraph{Reproducibility.}
+All data are public and free.
+The code is in Python and is available at \url{https://github.com/stevesojan/mark-price-mincut}.
+The repository is private during review; reviewers can request access.
+One script downloads the raw files and checks them against stored checksums.
+The Binance listing of 6 December 2026 cannot be downloaded again, so the repository includes it.
+A second script reruns every experiment and rebuilds every table and figure from the raw files.
+It then checks each key number in the text against the stored results.

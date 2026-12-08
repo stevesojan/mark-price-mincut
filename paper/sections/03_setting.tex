@@ -1,0 +1,81 @@
+\section{Setting}\label{sec:setting}
+
+\subsection{The market network}
+Let $V=\{0,1,\dots,n\}$ be the assets of an exchange.
+Asset $0$ is the numeraire, for example the stablecoin USDT.
+Let $E$ be the set of order books.
+Book $e$ trades a base asset $b(e)$ against a quote asset $q(e)$.
+Its log mid-price is $y_e$.
+The incidence matrix $B\in\R^{(n+1)\times|E|}$ has entry $+1$ at $(b(e),e)$ and $-1$ at $(q(e),e)$.
+A value vector $\varphi\in\R^{n+1}$ assigns a log value to each asset, with $\varphi_0=0$.
+It implies the log price $(B^\top\varphi)_e=\varphi_{b(e)}-\varphi_{q(e)}$ for book $e$.
+
+Prices are \emph{arbitrage-free} when $y=B^\top\varphi$ for some $\varphi$.
+Then every loop of conversions returns to its starting value.
+Three assets whose three pairs are all listed form a triangle.
+Books and triangles together form a two-dimensional simplicial complex.
+In Hodge terms, arbitrage-free prices are the gradient part of the edge data \citep{jiang2011statistical,lim2020hodge}.
+The residual part measures arbitrage around loops.
+Honest quotes are almost, but not exactly, arbitrage-free.
+The theory accounts for this gap through the residual mass $R$ defined below.
+
+\subsection{Mark prices as estimators}
+A mark price of asset $i$ is an estimate $\hat\varphi_i(y)$ of its log value.
+The paper compares the following estimators.
+\begin{itemize}[leftmargin=*]
+\item \emph{Single book.} The mark is the log price of the asset's numeraire book.
+\item \emph{One-hop mean and median.}
+Each book of asset $i$ gives an implied value through the other asset's numeraire book.
+The mark is a weighted mean or a weighted median of these implied values.
+\item \emph{Network marks.}
+The mark solves
+\begin{equation}\label{eq:network}
+\hat\varphi(y)\in\arg\min_{\varphi:\,\varphi_0=0}\ \sum_{e\in E} w_e\,\rho\bigl(y_e-(B^\top\varphi)_e\bigr)
+\end{equation}
+for book weights $w_e>0$ and a loss $\rho$.
+The square loss gives the \emph{linear} mark.
+It equals the measurement update of a Gaussian state-space model with noise variances $1/w_e$ and a flat prior
+\citep{kalman1960new}.
+The absolute loss gives the \emph{L1} mark, the Laplace counterpart.
+The Huber loss with threshold $\theta>0$,
+\begin{equation}\label{eq:huber}
+\rho_\theta(r)=\begin{cases} r^2/(2\theta), & |r|\le\theta,\\ |r|-\theta/2, & |r|>\theta,\end{cases}
+\end{equation}
+gives the \emph{Huber} mark.
+It treats residuals below $\theta$ like least squares and larger residuals like the absolute loss.
+\end{itemize}
+Two weightings appear throughout.
+\emph{Precision weights} set $w_e=1/\sigma_e^2$ from the noise variance of each book.
+\emph{Depth weights} set $w_e=\kappa_e$, the depth of the book defined next.
+
+\subsection{Threat models and costs}
+\paragraph{Paid attacks.}
+An attacker shifts the log prices of some books by $\delta\in\R^E$.
+Following \citet{cont2014price}, a price move in book $e$ costs order flow in proportion to its depth.
+The paper uses the depth density
+\begin{equation}\label{eq:depth}
+\kappa_e=\frac{\text{dollar depth at the best bid and ask of book } e}{\text{relative spread of book } e},
+\end{equation}
+measured in dollars per unit of log price.
+The dollar depth is the mean of the bid and ask sizes at the best quotes.
+In a book with a one-tick spread, the mid-price moves by half a tick when one best queue empties.
+Moving the log mid-price by $\delta_e$ therefore takes about $2\kappa_e|\delta_e|$ dollars of order flow.
+The constant factor plays no role in any comparison, so the paper measures attacks by $\sum_e\kappa_e|\delta_e|$.
+This quantity is order-flow notional, not the attacker's final loss.
+The \emph{manipulation cost} $C_i(\Delta)$ of a mark is the cheapest attack that moves $\hat\varphi_i$ by at least $\Delta$.
+
+\paragraph{Costless faults.}
+A fault shifts the price of one book by an arbitrary amount $F$ at no cost.
+Glitches, stale quotes, outages, and local crashes all take this form.
+The \emph{fault response} is the resulting move of the mark.
+
+\paragraph{Cuts.}
+For a set $S\subset V$ with $0\notin S$, let $\bd S$ be the books with exactly one end in $S$.
+Its weight is $w(\bd S)=\sum_{e\in\bd S}w_e$.
+The \emph{minimum cut} of asset $i$ is
+\begin{equation}\label{eq:mincut}
+C_w(i)=\min\{\,w(\bd S):\ i\in S,\ 0\notin S\,\}.
+\end{equation}
+A max-flow computation finds it \citep{ford1956maximal}.
+The \emph{residual mass} of honest prices is $R(y)=\min_\varphi\sum_e w_e|y_e-(B^\top\varphi)_e|$.
+It is zero exactly when the prices are arbitrage-free.
