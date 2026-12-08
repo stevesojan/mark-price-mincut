@@ -1,25 +1,24 @@
 \begin{abstract}
 Exchanges and lending protocols liquidate positions when a mark price crosses a threshold.
-If one thin order book can move that mark, the mark invites manipulation.
-It also turns local glitches into forced liquidations.
+The mark usually combines prices from several order books.
+If one thin book can move it, an attacker can trigger liquidations cheaply.
+A local glitch in that book can do the same by accident.
 This paper asks which sets of order books can move a mark price, and at what cost.
-It models an exchange as a network of assets joined by order books.
+It models an exchange as a network in which assets are nodes and order books are edges.
 A mark price is then an estimator on this network.
-For least-absolute-deviation marks, a minimum-cut condition decides which books can move the mark.
-A coarea argument turns this condition into a certified lower bound on manipulation capital.
-For one asset traded in several books, a depth-weighted linear mark resists paid attacks best.
-Yet any glitch passes through it in proportion to the book's weight.
-A depth-weighted Huber mark resolves this trade-off with one threshold.
-For one asset, it provably keeps the cost of the best linear mark for moves below the threshold.
-On the test network, no cheaper attack was found.
-In the tests, it also caps the effect of a glitch in any minority book at 1.03 times the threshold.
-A Laplace state-space version adds time and prices the duration of an attack.
+For least-absolute-deviation marks, a minimum cut of the network decides which books can move the mark.
+The same cut gives a certified lower bound on the capital that an attack needs.
+The proposed mark is a depth-weighted Huber estimator with one threshold, set near the liquidation buffer.
+For one asset, it provably costs as much to move as the best linear mark, for moves below the threshold.
+Unlike a linear mark, it absorbs large glitches.
+In the tests, a glitch in a minority book moves it by at most 1.03 times the threshold.
+A Laplace state-space version adds time and forces an attack to last a computable number of seconds.
 Numerical checks on thirteen days of Binance quote data find no violation of any bound.
-They also yield two cautionary findings.
-Precision-weighted network prices are cheaper to manipulate than a single book in 45 of 48 cases.
-One book dominates 99\% of the 547 assets on Binance spot.
+They also give two warnings.
+Precision-weighted network marks are cheaper to manipulate than a single book in 45 of 48 cases.
+For 99\% of the 547 assets on Binance spot, one book carries most of the volume.
 In the depeg of 10 October 2025, the three failing collateral assets had the smallest certificates of five pegged assets.
-Redemption edges with more than half the cut weight keep their marks within 1\%, as the theory predicts.
+Redemption prices with enough weight keep their marks within 1\%, as the theory predicts.
 \end{abstract}
 
 \noindent\textbf{Keywords:} mark price; oracle manipulation; market microstructure; robust estimation; minimum cut;
